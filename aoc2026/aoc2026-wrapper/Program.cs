@@ -22,6 +22,12 @@ switch (day)
         Console.WriteLine(Day02Solver.FirstPuzzle(parsedInput2));
         Console.WriteLine(Day02Solver.SecondPuzzle(parsedInput2));
         break;
+    case 3:
+        var parser3 = new Day03Parser();
+        var ((x, y), forest) = parser3.Parse(input);
+        Console.WriteLine(Day03Solver.FirstPuzzle(x, y, forest));
+        Console.WriteLine(Day03Solver.SecondPuzzle(x, y, forest));
+        break;
     default:
         throw new ArgumentOutOfRangeException(nameof(day), day, null);
 }
