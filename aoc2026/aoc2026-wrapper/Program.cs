@@ -28,10 +28,22 @@ switch (day)
         Console.WriteLine(Day03Solver.FirstPuzzle(x, y, forest));
         Console.WriteLine(Day03Solver.SecondPuzzle(x, y, forest));
         break;
+    case 4:
+        var parser4 = new Day04Parser();
+        var parsedInput4 = parser4.Parse(input);
+        Console.WriteLine(Day04Solver.FirstPuzzle(parsedInput4));
+        // Console.WriteLine(Day04Solver.SecondPuzzle(parsedInput2));
+        break;
+    case 5:
+        var parser5 = new Day05Parser();
+        var parsedInput5 = parser5.Parse(input);
+        Console.WriteLine(Day05Solver.FirstPuzzle(parsedInput5));
+        Console.WriteLine(Day05Solver.SecondPuzzle(parsedInput5));
+        break;
     default:
         throw new ArgumentOutOfRangeException(nameof(day), day, null);
 }
 
 const string rDir = "real-inputs";
 const string tDir = "test-inputs";
-string FilePath(int date, char inpType) => (inputType == 'r' ? rDir : tDir) + $"/{date}";
+string FilePath(int date, char inpType) => (inpType == 'r' ? rDir : tDir) + $"/{date}";
